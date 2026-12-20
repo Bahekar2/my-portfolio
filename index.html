@@ -1,13 +1,207 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shree Bahekar | Full Stack Developer</title>
+<meta name="description" content="Shree Bahekar, BCA graduate and full stack developer. I build websites, web apps and REST APIs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='white'%3Esb%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;500;800&family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--bg:#FAFAFA;--red:#E8402B;--grey:#8c8c8c;--head:"Outfit","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif;--lab:"Space Grotesk","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:hidden}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:500;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.09);border:1px solid #ececec}
+.pill.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.dark:hover{background:var(--red);border-color:var(--red)}
+.pill:not(.dark):hover{border-color:var(--ink)}
+.dot{width:11px;height:11px;border-radius:50%;background:#2ec27e}
+.top{position:fixed;z-index:20;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;justify-content:space-between;padding:0 clamp(14px,4vw,40px);pointer-events:none}
+.top .pill{pointer-events:auto;font-size:.82rem;padding:10px 14px;white-space:nowrap}@media(min-width:600px){.top .pill{font-size:.95rem;padding:11px 18px}}
+.hero{position:relative;min-height:100svh;padding-top:clamp(100px,12vw,130px);overflow:hidden}
+.names{position:relative;display:flex;justify-content:center;white-space:nowrap;padding:0 clamp(14px,4vw,40px);z-index:1;gap:.22em;font:400 clamp(2.4rem,15vw,11rem)/.95 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;pointer-events:none}
+.names{margin:0;font-weight:400}.role{position:relative;z-index:3;text-align:center;margin:14px 0 0;font:500 clamp(1.1rem,2.8vw,1.9rem) var(--head);letter-spacing:.14em;text-transform:uppercase;color:#444}.names span:first-child{color:var(--red)}
+.names span:last-child{color:var(--ink)}
+.portrait{position:relative;z-index:2;width:min(88vw,560px);aspect-ratio:4/5;margin:4px auto 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 70%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 70%,transparent);mask-composite:intersect}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.portrait .bw{filter:grayscale(1) contrast(1.15) brightness(1.05)}
+.portrait .col{--x:50%;--y:35%;opacity:0;transition:opacity .3s;-webkit-mask-image:radial-gradient(circle 120px at var(--x) var(--y),#000 0,transparent 100%);mask-image:radial-gradient(circle 120px at var(--x) var(--y),#000 0,transparent 100%)}
+.portrait.on .col{opacity:1}
+.intro{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-end;padding:0 clamp(14px,4vw,40px) 56px;margin-top:6px}
+.intro h2{font:500 clamp(1.8rem,4.5vw,3rem)/1.1 var(--head);margin:0 0 10px}
+.intro p{color:#555;max-width:26em;margin:0 0 20px}
+.social{display:flex;flex-direction:column;gap:12px;min-width:210px}
+.social .pill{gap:14px}.social svg{width:22px;height:22px}.social svg:not(.ig){fill:currentColor}
+
+section{padding:clamp(70px,11vw,150px) clamp(18px,5vw,64px)}
+.statement{font:800 clamp(2rem,6.4vw,5.6rem)/1.02 var(--head);text-transform:uppercase;letter-spacing:-.02em;max-width:15em;margin:0}
+.statement em{font-style:normal;color:var(--red)}
+.copy{max-width:36em;margin-top:44px;color:#666;font-size:1.2rem;line-height:1.8}
+.lab{font:500 .9rem var(--lab);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:20px 56px;padding:44px 0;border-top:1px solid #dcdcdc;align-items:start;transition:padding-left .3s}
+.row:hover{padding-left:16px}.row>div{min-width:0}.code{max-width:100%}
+.row h3{font:800 clamp(1.8rem,4vw,3.2rem)/1.05 var(--head);text-transform:uppercase;margin:8px 0 0;letter-spacing:-.01em}
+.row p{margin:0 0 16px;color:#555;font-size:1.1rem}
+.row a.l{font-weight:500;margin-right:22px;border-bottom:2px solid var(--red)}
+.code{margin:22px 0 0;background:#14161a;color:#e6e6e6;border-radius:14px;overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.18);font:13.5px/1.65 ui-monospace,"Cascadia Code",Consolas,monospace}
+.code .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#1d2026;font-style:normal;position:sticky;left:0}
+.code .bar b{width:11px;height:11px;border-radius:50%;background:#ff5f57}.code .bar b:nth-child(2){background:#febc2e}.code .bar b:nth-child(3){background:#28c840}
+.code .bar span{margin-left:10px;color:#8b93a1;font-size:.8rem}
+.code code{display:block;padding:16px 18px;white-space:pre}
+.k{color:#ff7b72}.s{color:#a5d6ff}.c{color:#8b949e}.f{color:#d2a8ff}
+.shot{display:block;width:100%;margin-top:22px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.16);border:1px solid #e3e3e3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;margin-top:36px}
+.pc{display:block;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #e6e6e6;transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,.14)}
+.cover{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff;background:var(--c,#111);position:relative;overflow:hidden}
+.cover::after{content:attr(data-g);position:absolute;right:-6px;bottom:-26px;font:400 8rem/1 Anton,Impact,sans-serif;color:rgba(255,255,255,.12)}
+.cover small{font:500 .8rem var(--lab);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.cover strong{font:800 1.7rem/1.05 var(--head);max-width:9em;position:relative;z-index:1}
+.pc .info{padding:18px 20px 22px}.pc .info p{margin:0 0 10px;color:#555}
+.pc .info span{font-weight:500;border-bottom:2px solid var(--red)}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{counter-increment:s;display:flex;gap:24px;padding:22px 0;border-top:1px solid #dcdcdc;font:500 clamp(1.3rem,3vw,2.1rem) var(--head)}
+.flow li::before{content:"0" counter(s);font:400 1rem var(--lab);color:var(--red);padding-top:.7em}
+.stats{display:grid;gap:70px;text-align:center}
+.stats b{display:block;font:800 clamp(5rem,17vw,11rem)/1 var(--head);letter-spacing:-.03em}
+.stats span{font:400 clamp(1rem,2.4vw,1.4rem) var(--lab);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.stats.cols{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.contact{text-align:center;position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle at 50% 62%,rgba(232,64,43,.09),transparent 45%)}
+.contact h2{font:800 clamp(2.6rem,9vw,8rem)/.98 var(--head);text-transform:uppercase;letter-spacing:-.03em;margin:0 0 56px;max-width:9em}
+.contact nav{display:flex;flex-direction:column;gap:22px}
+.contact nav a{font:300 clamp(1.4rem,3.4vw,2.2rem) var(--head);letter-spacing:.14em;text-transform:uppercase;transition:color .2s,letter-spacing .3s}
+.contact nav a:hover{color:var(--red);letter-spacing:.22em}
+footer{text-align:center;color:var(--grey);padding:0 0 32px;font-size:.9rem}
+.cur,.ring{position:fixed;left:0;top:0;pointer-events:none;z-index:99;border-radius:50%;display:none;transition:opacity .3s}body.touching .cur,body.touching .ring{display:block}body.fade .cur,body.fade .ring{opacity:0}
+.cur{width:10px;height:10px;background:var(--red);margin:-5px 0 0 -5px}
+.ring{width:38px;height:38px;border:1.5px solid rgba(232,64,43,.55);margin:-19px 0 0 -19px}
+@media(hover:hover) and (pointer:fine){body{cursor:none}a,.portrait{cursor:none}.cur,.ring{display:block}}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.social{flex-direction:row;flex-wrap:wrap;min-width:0}.social .pill{padding:11px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="pill"><span class="dot"></span>Available for new projects</span>
+  <a class="pill dark" href="#contact">Let's talk &#8599;</a>
+</div>
+
+<main>
+<header class="hero" id="top">
+  <h1 class="names" aria-label="Shree Bahekar"><span>Shree</span><span>Bahekar</span></h1>
+  <p class="role">Full Stack Developer</p>
+  <div class="portrait" id="portrait" aria-label="Portrait of Shree Bahekar">
+    <img class="bw" src="photo.jpg" alt="Shree Bahekar" onerror="this.parentNode.remove()">
+    <img class="col" src="photo.jpg" alt="" aria-hidden="true">
+  </div>
+    <div class="intro">
+    <div>
+      <p>I build websites, web apps and REST APIs, from the first screen to the server behind it.</p>
+      <a class="pill dark" href="#contact">Let's collaborate &#8599;</a>
+    </div>
+    <div class="social">
+      <a class="pill" href="https://github.com/Bahekar2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
+      <a class="pill" href="https://www.instagram.com/shree.bahekar" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="pill" href="https://www.linkedin.com/in/shree-bahekar47" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.08V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.69V21h-4V9.5Z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <h2 class="statement">My work lives between <em>the screen</em> and <em>the server</em>.</h2>
+  <p class="copy">A good web app needs a clear screen, a solid API and a database that keeps data safe. I finished my BCA and I build all three with HTML, CSS, JavaScript, Node.js, Express and MongoDB. Every project I make is live on the web, and its code is public on GitHub.</p>
+</section>
+
+<section id="work">
+  <p class="lab">Selected work</p>
+  <div class="row"><div><span class="lab">Full stack app</span><h3>Job Application Tracker</h3></div><div><p>Add companies, move each one from Applied to Offer, and delete old entries. A Node.js and Express REST API saves the data.</p><a class="l" href="https://job-tracker-1-wx0j.onrender.com" target="_blank" rel="noopener">Open live app</a><a class="l" href="https://github.com/Bahekar2/job-tracker" target="_blank" rel="noopener">View code</a><img class="shot" src="tracker.png" alt="Job Application Tracker screenshot" loading="lazy"><pre class="code"><i class="bar"><b></b><b></b><b></b><span>server.js</span></i><code><span class="f">app</span>.post(<span class="s">'/api/jobs'</span>, (req, res) <span class="k">=&gt;</span> {
+  <span class="k">const</span> company = text(req.body.company);
+  <span class="k">const</span> role = text(req.body.role);
+  <span class="k">if</span> (!company || !role)
+    <span class="k">return</span> res.status(<span class="s">400</span>).json({ error: <span class="s">'Enter both company and role.'</span> });
+  <span class="c">// save the job, then reply</span>
+  res.status(<span class="s">201</span>).json(job);
+});</code></pre></div></div>
+  <div class="row"><div><span class="lab">MERN stack</span><h3>CareerHub Job Portal</h3></div><div><p>A job portal where people can search for jobs and apply.</p><a class="l" href="https://github.com/Bahekar2/careerhub-job-portal" target="_blank" rel="noopener">View code</a><pre class="code"><i class="bar"><b></b><b></b><b></b><span>stack.js</span></i><code><span class="k">const</span> stack = {
+  frontend: <span class="s">"React"</span>,
+  backend:  <span class="s">"Node.js + Express"</span>,
+  database: <span class="s">"MongoDB"</span>
+};</code></pre></div></div>
+</section>
+
+<section id="projects">
+  <p class="lab">More projects</p>
+  <div class="grid">
+    <a class="pc" href="https://github.com/Bahekar2/student-management-flask" target="_blank" rel="noopener"><div class="cover" style="--c:#14213D" data-g="S"><small>Python, Flask</small><strong>Student Management</strong></div><div class="info"><p>A student management app built with Flask.</p><span>View code</span></div></a>
+    <a class="pc" href="https://github.com/Bahekar2/Company-website" target="_blank" rel="noopener"><div class="cover" style="--c:#E8402B" data-g="C"><small>Website</small><strong>Company Website</strong></div><div class="info"><p>A company website project.</p><span>View code</span></div></a>
+    <a class="pc" href="https://github.com/Bahekar2/CV-shree" target="_blank" rel="noopener"><div class="cover" style="--c:#2B50FF" data-g="CV"><small>Website</small><strong>CV Website</strong></div><div class="info"><p>An online CV page.</p><span>View code</span></div></a>
+    <a class="pc" href="https://github.com/Bahekar2/sultan-hair-" target="_blank" rel="noopener"><div class="cover" style="--c:#1b1b1b" data-g="H"><small>Website</small><strong>Sultan Hair</strong></div><div class="info"><p>A website project.</p><span>View code</span></div></a>
+    <a class="pc" href="https://github.com/Bahekar2/my-portfolio" target="_blank" rel="noopener"><div class="cover" style="--c:#8c8c8c" data-g="P"><small>Portfolio</small><strong>My Portfolio</strong></div><div class="info"><p>This portfolio website.</p><span>View code</span></div></a>
+  </div>
+</section>
+
+<section id="services">
+  <p class="lab">What I build</p>
+  <div class="row"><div><h3>Websites</h3></div><div><p>Portfolio and business websites that open fast and look right on a phone.</p><pre class="code"><i class="bar"><b></b><b></b><b></b><span>index.html</span></i><code>&lt;<span class="k">header</span>&gt;
+  &lt;<span class="k">h1</span>&gt;Your business name&lt;/<span class="k">h1</span>&gt;
+  &lt;<span class="k">a</span> href=<span class="s">"#contact"</span>&gt;Call us&lt;/<span class="k">a</span>&gt;
+&lt;/<span class="k">header</span>&gt;</code></pre></div></div>
+  <div class="row"><div><h3>Full stack apps</h3></div><div><p>Apps with forms, login and saved data, built with Node.js, Express and MongoDB.</p><pre class="code"><i class="bar"><b></b><b></b><b></b><span>app.js</span></i><code><span class="k">await</span> fetch(<span class="s">'/api/jobs'</span>, {
+  method: <span class="s">'POST'</span>,
+  body: JSON.stringify({ company, role })
+});
+<span class="c">// the page updates with the saved data</span></code></pre></div></div>
+  <div class="row"><div><h3>REST APIs</h3></div><div><p>Clean back ends that your website or mobile app can talk to.</p><pre class="code"><i class="bar"><b></b><b></b><b></b><span>routes.js</span></i><code><span class="f">app</span>.get(<span class="s">'/api/jobs'</span>, (req, res) <span class="k">=&gt;</span> {
+  res.json(load());
+});</code></pre></div></div>
+</section>
+
+<section id="flow">
+  <p class="lab">How I work</p>
+  <ol class="flow"><li>Understand what you need</li><li>Sketch the screens</li><li>Build the front end</li><li>Build the back end and API</li><li>Test and put it online</li><li>Hand it over with the code</li></ol>
+</section>
+
+<section>
+  <div class="stats cols">
+    <div><b data-to="2">0</b><span>Projects live</span></div>
+    <div><b data-to="9">0</b><span>Technologies</span></div>
+    <div><b>BCA</b><span>Degree completed</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's build something useful</h2>
+  <nav>
+    <a href="mailto:shrirbahekar@gmail.com">Email</a>
+    <a href="tel:+917030070247">Phone</a>
+    <a href="https://www.linkedin.com/in/shree-bahekar47" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Bahekar2" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.instagram.com/shree.bahekar" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</section>
+</main>
+<footer>&copy; 2026 Shree Bahekar</footer>
+<div class="ring" id="ring"></div><div class="cur" id="cur"></div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pt=document.getElementById('portrait'),col=pt&&pt.querySelector('.col');
+const cur=document.getElementById('cur'),ring=document.getElementById('ring'),B=document.body;
+let mx=0,my=0,rx=0,ry=0,hide;
+function move(x,y){mx=x;my=y;cur.style.transform=`translate(${x}px,${y}px)`}
+function reveal(x,y){if(!col)return;const r=pt.getBoundingClientRect();
+  if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){col.style.setProperty('--x',(x-r.left)+'px');col.style.setProperty('--y',(y-r.top)+'px');pt.classList.add('on')}else pt.classList.remove('on')}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){move(e.clientX,e.clientY);reveal(e.clientX,e.clientY)}});
+function touch(e){const t=e.touches[0];if(!t)return;clearTimeout(hide);B.classList.add('touching');B.classList.remove('fade');
+  if(!ring.dataset.s){rx=t.clientX;ry=t.clientY;ring.dataset.s=1}move(t.clientX,t.clientY);reveal(t.clientX,t.clientY)}
+addEventListener('touchstart',touch,{passive:true});addEventListener('touchmove',touch,{passive:true});
+addEventListener('touchend',()=>{hide=setTimeout(()=>{B.classList.add('fade');if(pt)pt.classList.remove('on');setTimeout(()=>B.classList.remove('touching'),300)},700)},{passive:true});
+(function loop(){rx+=(mx-rx)*.2;ry+=(my-ry)*.2;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to;if(reduce){el.textContent=to;return}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();let n=0;const t=setInterval(()=>{el.textContent=++n;if(n>=to)clearInterval(t)},180)}}).observe(el)});
+</script>
+</body>
 </html>
